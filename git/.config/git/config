@@ -7,3 +7,7 @@
 [user]
 	email = dfxjnl@gmail.com
 	name = Dfx Jnl
+
+# Machine-specific settings, not tracked.
+[include]
+	path = config.local
