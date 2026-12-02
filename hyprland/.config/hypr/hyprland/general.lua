@@ -12,7 +12,7 @@ hl.monitor({
 	scale = "auto",
 })
 hl.monitor({
-	output = "desc: Samsung Electric Company SAMSUNG 0x00000001",
+	output = "desc:Samsung Electric Company SAMSUNG 0x00000001",
 	mode = "preferred",
 	position = "auto",
 	scale = "auto",

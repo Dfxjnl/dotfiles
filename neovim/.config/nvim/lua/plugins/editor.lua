@@ -1,17 +1,19 @@
 return {
-  "folke/snacks.nvim",
-  opts = {
-    -- show hidden files in snacks.explorer
-    picker = {
-      sources = {
-        explorer = {
-          hidden = true,
-        },
-        files = {
-          hidden = true,
-        },
-        grep = {
-          hidden = true,
+  {
+    "folke/snacks.nvim",
+    opts = {
+      -- show hidden files in snacks.explorer
+      picker = {
+        sources = {
+          explorer = {
+            hidden = true,
+          },
+          files = {
+            hidden = true,
+          },
+          grep = {
+            hidden = true,
+          },
         },
       },
     },
