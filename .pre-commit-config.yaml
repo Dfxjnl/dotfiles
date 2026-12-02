@@ -10,9 +10,36 @@ repos:
       - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
+      - id: check-symlinks
       - id: check-toml
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0
     hooks:
       - id: gitleaks
+
+  - repo: https://github.com/JohnnyMorganz/StyLua
+    rev: v2.6.0
+    hooks:
+      - id: stylua-github
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      # Stow refuses to link packages containing absolute symlinks.
+      - id: no-absolute-symlinks
+        name: no absolute symlinks
+        language: system
+        entry: bash -c 'r=0; for f; do [[ $(readlink "$f") = /* ]] && { echo "$f"; r=1; }; done; exit $r' --
+        types: [symlink]
+      # /home/user is allowed as a generic example.
+      - id: no-home-paths
+        name: no hardcoded home paths
+        language: pygrep
+        entry: /home/(?!user\b)[a-z]+
+        types: [text]
+        exclude: ^\.pre-commit-config\.yaml$
