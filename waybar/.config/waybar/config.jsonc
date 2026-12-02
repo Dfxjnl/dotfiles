@@ -16,8 +16,7 @@
         "custom/gpu-nvidia",
         "memory",
         "network",
-        "pulseaudio",
-        "idle_inhibitor"
+        "pulseaudio"
     ],
     "clock": {
         "format": "{:%H:%M - %a %d/%b}",
@@ -107,12 +106,5 @@
             ]
         },
         "on-click": "pavucontrol"
-    },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
     }
 }

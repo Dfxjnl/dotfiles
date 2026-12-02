@@ -62,8 +62,3 @@ label.module {
 #network.disconnected {
     color: @red;
 }
-
-#idle_inhibitor.activated {
-    background-color: @overlay2;
-    color: @crust;
-}
