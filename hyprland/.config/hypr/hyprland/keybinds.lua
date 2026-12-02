@@ -1,5 +1,6 @@
 local terminal = "kitty"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local screenshot = 'hyprshot -o "$HOME/Pictures/Screenshots"'
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun -modi drun,run"))
@@ -38,6 +39,10 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Screenshots: select a region, or capture the focused monitor with SHIFT
+hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " -m region"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(screenshot .. " -m output -m active"))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(

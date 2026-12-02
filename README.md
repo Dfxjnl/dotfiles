@@ -29,7 +29,7 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 - **Fonts:** JetBrains Mono, Fira Sans, and Symbols Nerd Font
 - **Cursors:** Catppuccin cursors (`hyprland`)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
-- **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), and playerctl
+- **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, and hyprshot
 - **`waybar`:** pavucontrol and `nvidia-smi`
 
 ## Installation
