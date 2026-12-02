@@ -1,3 +1,5 @@
+# shellcheck shell=bash
+
 # Make file commands verbose.
 alias cp='cp -v'
 alias mv='mv -v'

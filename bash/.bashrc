@@ -1,3 +1,5 @@
+# shellcheck shell=bash
+
 if [[ $- != *i* ]]; then
     # Shell is non-interactive.
     return
@@ -69,6 +71,7 @@ PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND ;} history -a"
 
 # Aliases
 if [ -f "$XDG_CONFIG_HOME/bash/aliases.sh" ]; then
+    # shellcheck source=/dev/null
     source "$XDG_CONFIG_HOME/bash/aliases.sh"
 fi
 
