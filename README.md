@@ -27,7 +27,7 @@ Each top-level directory is a Stow package that mirrors paths relative to `$HOME
 Install Git, GNU Stow, and the programs for the packages you want. Some configs also need:
 
 - **Fonts:** JetBrains Mono, Fira Sans, and Symbols Nerd Font
-- **Themes:** Papirus icons (`mako`) and Catppuccin cursors (`hyprland`)
+- **Cursors:** Catppuccin cursors (`hyprland`)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), and playerctl
 - **`waybar`:** pavucontrol and `nvidia-smi`

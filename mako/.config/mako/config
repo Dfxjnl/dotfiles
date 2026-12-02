@@ -5,7 +5,6 @@ border-size=1
 default-timeout=10000
 font=Fira Sans 12
 height=300
-icon-path=Papirus
 layer=top
 max-history=10
 max-visible=10
