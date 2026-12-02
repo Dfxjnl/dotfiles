@@ -49,7 +49,7 @@ export EDITOR=nvim
 mkdir -p "$XDG_STATE_HOME/bash"
 export HISTFILE="${XDG_STATE_HOME}/bash/history"
 HISTCONTROL="ignoreboth:erasedups"
-HISTFILESIZE=131072
+HISTFILESIZE=524288
 HISTSIZE=524288
 HISTTIMEFORMAT="%F %T "
 
