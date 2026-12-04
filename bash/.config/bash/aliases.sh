@@ -3,6 +3,7 @@
 # Make file commands verbose.
 alias cp='cp -v'
 alias mv='mv -v'
+alias rm='rm -v'
 
 # Display partitions space in human-readable format.
 alias df='df -h'
