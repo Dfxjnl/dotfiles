@@ -8,8 +8,11 @@ alias rm='rm -v'
 # Display partitions space in human-readable format.
 alias df='df -h'
 
-# Prints disk usage per directory non-recursively, in human readable format.
-alias du='du -h -d1'
+# Prints disk usage in human-readable format.
+alias du='du -h'
+
+# Prints disk usage per directory, one level deep.
+alias du1='du -h -d1'
 
 # Creates directories recursively.
 alias mkdir='mkdir -pv'
