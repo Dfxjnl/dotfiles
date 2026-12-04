@@ -1,6 +1,6 @@
 local terminal = "kitty"
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
-local screenshot = 'hyprshot -o "$HOME/Pictures/Screenshots"'
+local screenshot = 'hyprshot -o "$HOME/pictures/screenshots"'
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun -modi drun,run"))
