@@ -1,3 +1,6 @@
+update:
+  method: never
+
 theme:
   activeBorderColor:
     - '#b4befe'
