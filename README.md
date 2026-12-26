@@ -13,6 +13,7 @@ Each top-level directory is a Stow package that mirrors paths relative to `$HOME
 | `bat`      | [bat](https://github.com/sharkdp/bat)                      |
 | `btop`     | [btop](https://github.com/aristocratos/btop)               |
 | `git`      | [Git](https://git-scm.com/)                                |
+| `gtk`      | [GTK](https://www.gtk.org/) 2, 3, and 4 theme, font, and cursor |
 | `hyprland` | [Hyprland](https://hypr.land/), using its Lua config       |
 | `kitty`    | [kitty](https://sw.kovidgoyal.net/kitty/)                  |
 | `lazygit`  | [lazygit](https://github.com/jesseduffield/lazygit)        |
@@ -30,6 +31,7 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 - **Cursors:** Catppuccin cursors (`hyprland`)
 - **`bat`:** a version that includes the Catppuccin themes (0.26.1 does)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
+- **`gtk`:** Noto Sans, and the Catppuccin GTK theme (Mocha, lavender) in `/usr/share/themes`
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, and hyprshot
 - **`waybar`:** btop, kitty, mako (`makoctl`), pavucontrol, WirePlumber (`wpctl`), and `nvidia-smi`
 
@@ -53,6 +55,15 @@ stow -t ~ -v bash git neovim
 
 To install everything, use `*/` in place of the package names. Stow won't overwrite existing files, so
 move any conflicting ones (often `~/.bashrc`) out of the way first.
+
+If you installed `gtk`, also set the theme in GSettings, which GTK apps read first on Wayland:
+
+```sh
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+gsettings set org.gnome.desktop.interface cursor-theme catppuccin-mocha-lavender-cursors
+gsettings set org.gnome.desktop.interface font-name "Noto Sans 10"
+gsettings set org.gnome.desktop.interface gtk-theme "catppuccin-mocha-lavender-standard+default"
+```
 
 ## Make it yours
 

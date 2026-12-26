@@ -1,0 +1,2 @@
+/* libadwaita ignores gtk-theme-name, so load the theme here. */
+@import url("file:///usr/share/themes/catppuccin-mocha-lavender-standard+default/gtk-4.0/gtk.css");
