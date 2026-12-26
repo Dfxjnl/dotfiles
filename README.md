@@ -28,6 +28,7 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 
 - **Fonts:** JetBrains Mono, Fira Sans, and Symbols Nerd Font
 - **Cursors:** Catppuccin cursors (`hyprland`)
+- **`bat`:** a version that includes the Catppuccin themes (0.26.1 does)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, and hyprshot
 - **`waybar`:** pavucontrol and `nvidia-smi`
@@ -52,12 +53,6 @@ stow -t ~ -v bash git neovim
 
 To install everything, use `*/` in place of the package names. Stow won't overwrite existing files, so
 move any conflicting ones (often `~/.bashrc`) out of the way first.
-
-If you installed `bat`, rebuild its cache so it finds the theme:
-
-```sh
-bat cache --build
-```
 
 ## Make it yours
 
