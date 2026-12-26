@@ -49,13 +49,18 @@ window#waybar {
 #custom-gpu-nvidia,
 #memory,
 #pulseaudio,
-#network {
+#network,
+#custom-notifications {
     color: @subtext0;
     padding: 0 8px;
 }
 
 #tray {
     margin: 0 8px;
+}
+
+#custom-notifications.dnd {
+    color: @yellow;
 }
 
 #pulseaudio.muted {

@@ -31,7 +31,7 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 - **`bat`:** a version that includes the Catppuccin themes (0.26.1 does)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, and hyprshot
-- **`waybar`:** btop, kitty, pavucontrol, WirePlumber (`wpctl`), and `nvidia-smi`
+- **`waybar`:** btop, kitty, mako (`makoctl`), pavucontrol, WirePlumber (`wpctl`), and `nvidia-smi`
 
 ## Installation
 

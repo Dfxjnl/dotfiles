@@ -69,6 +69,14 @@
         "tooltip-format-ethernet": "{ifname} via {gwaddr}",
         "tooltip-format-wifi": "{essid}: {ifname} via {gwaddr}"
     },
+    // SUPER + D also toggles this, and signals Waybar to update it.
+    "custom/notifications": {
+        "exec": "if makoctl mode | grep -qx do-not-disturb; then printf '\\nDo not disturb\\ndnd\\n'; else printf '\\nNotifications on\\n\\n'; fi",
+        "exec-if": "command -v makoctl",
+        "interval": "once",
+        "on-click": "makoctl mode -t do-not-disturb && pkill -RTMIN+8 -x waybar",
+        "signal": 8
+    },
     "tray": {
         "icon-size": 16,
         "show-passive-items": true,
