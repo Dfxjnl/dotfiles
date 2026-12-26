@@ -1,28 +1,58 @@
+anchor=top-right
 background-color=#1e1e2e
 border-color=#b4befe
 border-radius=0
 border-size=1
-default-timeout=10000
-font=JetBrains Mono 11
-height=300
+default-timeout=8000
+font=JetBrains Mono 10
+format=<span size="small" color="#a6adc8">%a</span>\n<b>%s</b>\n<span color="#bac2de">%b</span>
+height=200
+icon-location=left
 layer=top
-max-history=10
-max-visible=10
-padding=20
+margin=4
+max-history=20
+max-icon-size=32
+max-visible=5
+outer-margin=4
+padding=10,14
 progress-color=over #313244
 sort=-time
 text-color=#cdd6f4
-width=420
+width=400
 
-[urgency=high]
-border-color=#fab387
-default-timeout=0
+# Without an app name, skip its line.
+[app-name=""]
+format=<b>%s</b>\n<span color="#bac2de">%b</span>
+
+# Without a message, skip its line too.
+[body=""]
+format=<span size="small" color="#a6adc8">%a</span>\n<b>%s</b>
+
+[app-name="" body=""]
+format=<b>%s</b>
+
+[grouped]
+format=<span size="small" color="#a6adc8">%a (%g)</span>\n<b>%s</b>\n<span color="#bac2de">%b</span>
+
+[hidden]
+format=<span color="#a6adc8">%h more</span>
 
 [urgency=low]
-default-timeout=6000
+border-color=#6c7086
+default-timeout=5000
+
+[urgency=critical]
+border-color=#f38ba8
+default-timeout=0
 
 [category=preview]
 group-by=app-name
 icon-location=right
 max-icon-size=150
-padding=0,0,0,20
+
+# Critical notifications still show.
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0
