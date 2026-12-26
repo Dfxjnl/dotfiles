@@ -79,7 +79,10 @@
     },
     "tray": {
         "icon-size": 16,
-        "show-passive-items": false,
+        "icons": {
+            "spotify-client": false
+        },
+        "show-passive-items": true,
         "spacing": 6
     }
 }
