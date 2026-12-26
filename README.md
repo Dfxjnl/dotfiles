@@ -26,12 +26,12 @@ Each top-level directory is a Stow package that mirrors paths relative to `$HOME
 
 Install Git, GNU Stow, and the programs for the packages you want. Some configs also need:
 
-- **Fonts:** JetBrains Mono, Fira Sans, and Symbols Nerd Font
+- **Fonts:** JetBrains Mono, and Symbols Nerd Font for Waybar and the Starship prompt
 - **Cursors:** Catppuccin cursors (`hyprland`)
 - **`bat`:** a version that includes the Catppuccin themes (0.26.1 does)
 - **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, and hyprshot
-- **`waybar`:** pavucontrol and `nvidia-smi`
+- **`waybar`:** btop, kitty, pavucontrol, WirePlumber (`wpctl`), and `nvidia-smi`
 
 ## Installation
 
@@ -60,7 +60,8 @@ Some settings are specific to me or my hardware:
 
 - **Git identity:** `user.name` and `user.email` in `git/.config/git/config`
 - **Monitors and keyboard layout:** `hyprland/.config/hypr/hyprland/general.lua`
-- **GPU usage:** the `custom/gpu-nvidia` module in `waybar/.config/waybar/config.jsonc`
+- **GPU usage:** the `custom/gpu-nvidia` module in `waybar/.config/waybar/modules.jsonc`
+- **Secondary monitor:** the `output` entries in `waybar/.config/waybar/config.jsonc`
 
 Git settings that apply to only one machine go in `~/.config/git/config.local`, which is not tracked. For
 example, to register a repository for background maintenance:

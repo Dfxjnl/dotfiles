@@ -1,0 +1,77 @@
+// Settings shared by the bars in config.jsonc.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+    "modules-left": [
+        "ext/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    // hyprland/workspaces can't switch on click with Hyprland's Lua config (Waybar 0.15).
+    "ext/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-name": true
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 60,
+        "separate-outputs": true
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "<span size='large'></span> {usage}%",
+        "interval": 4,
+        "on-click": "kitty btop",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+    "custom/gpu-nvidia": {
+        "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | awk 'NR == 1 { c = $1 >= 90 ? \"critical\" : $1 >= 70 ? \"warning\" : \"\"; printf \"%s%%\\n\\n%s\\n\", $1, c }'",
+        "exec-if": "command -v nvidia-smi",
+        "format": "<span size='large'>󰢮</span> {text}",
+        "interval": 4,
+        "tooltip": false
+    },
+    "memory": {
+        "format": "<span size='large'></span> {percentage}%",
+        "interval": 4,
+        "on-click": "kitty btop",
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+    "pulseaudio": {
+        "format": "<span size='large'>{icon}</span> {volume}%",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "format-muted": "<span size='large'>󰝟</span>",
+        "on-click": "pavucontrol",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+    "network": {
+        "format-disconnected": "<span size='large'>󰲛</span>",
+        "format-ethernet": "<span size='large'>󰈀</span>",
+        "format-linked": "<span size='large'>󰀦</span>",
+        "format-wifi": "<span size='large'>󰖩</span> {signalStrength}%",
+        "tooltip-format-ethernet": "{ifname} via {gwaddr}",
+        "tooltip-format-wifi": "{essid}: {ifname} via {gwaddr}"
+    },
+    "tray": {
+        "icon-size": 16,
+        "show-passive-items": true,
+        "spacing": 6
+    }
+}
