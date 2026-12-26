@@ -1,6 +1,26 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
+-- Bind workspaces to monitors (see general.lua); defaults are the ones shown at startup
+local primaryMonitor = "desc:AOC AG323FWG3R3 0x00000100"
+local secondaryMonitor = "desc:Samsung Electric Company C24F390 HX5NB05030"
+
+hl.workspace_rule({ workspace = "1", monitor = primaryMonitor, default = true })
+hl.workspace_rule({ workspace = "2", monitor = secondaryMonitor, default = true })
+hl.workspace_rule({ workspace = "5", monitor = secondaryMonitor })
+
+hl.window_rule({
+	name = "firefox-workspace",
+	match = { class = "^(firefox|firefox-bin|org\\.mozilla\\.firefox)$" },
+	workspace = "2",
+})
+
+hl.window_rule({
+	name = "spotify-workspace",
+	match = { class = "^[Ss]potify$" },
+	workspace = "5",
+})
+
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
