@@ -2,6 +2,7 @@
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "catppuccin-mocha-lavender-cursors")
 hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "catppuccin-mocha-lavender-cursors")
 
 -- The display manager starts Hyprland without reading ~/.bashrc, so programs launched
 -- from keybinds or rofi need these set here. Keep in sync with bash/.bashrc.
