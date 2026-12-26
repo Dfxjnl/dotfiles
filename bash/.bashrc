@@ -79,6 +79,12 @@ path_prepend "$HOME/.local/bin"
 
 # fzf key bindings and completion
 if command -v fzf >/dev/null 2>&1; then
+    # Catppuccin Mocha with lavender accents.
+    export FZF_DEFAULT_OPTS="\
+        --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \
+        --color=fg:#CDD6F4,header:#F38BA8,info:#B4BEFE,pointer:#F5E0DC \
+        --color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#B4BEFE,hl+:#F38BA8 \
+        --color=selected-bg:#45475A,border:#B4BEFE,label:#CDD6F4"
     eval "$(fzf --bash)"
 fi
 
