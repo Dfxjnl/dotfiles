@@ -3,7 +3,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local screenshot = 'hyprshot -o "$HOME/pictures/screenshots"'
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun -modi drun,run"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("rofi -show window"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(
@@ -12,7 +13,13 @@ hl.bind(
 )
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit")) -- dwindle only
+
+-- Move focus with mainMod + HJKL, and move the window with mainMod + SHIFT + HJKL
+for key, direction in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ direction = direction }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = direction }))
+end
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
