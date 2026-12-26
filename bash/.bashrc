@@ -77,6 +77,11 @@ fi
 # Local bin
 path_prepend "$HOME/.local/bin"
 
+# fzf key bindings and completion
+if command -v fzf >/dev/null 2>&1; then
+    eval "$(fzf --bash)"
+fi
+
 # Starship Prompt
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
