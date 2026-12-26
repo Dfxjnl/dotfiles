@@ -2,19 +2,23 @@
 
 configuration {
     drun-display-format: "{name} [<span weight='light' size='small' alpha='40%'>({generic})</span>]";
+    kb-accept-entry: "Control+m,Return,KP_Enter";
+    kb-remove-to-eol: "";
+    kb-row-down: "Down,Control+n,Control+j";
+    kb-row-up: "Up,Control+p,Control+k";
     matching: "regex";
+    modes: "drun,run,window";
     show-icons: true;
 }
 
 * {
-    font: "JetBrainsMono 12";
-    font-prompt: "JetBrainsMono 14";
-    font-sans: "Fira Sans 14";
+    font: "JetBrains Mono 12";
+    font-prompt: "JetBrains Mono 14";
 
     background: @base;
     foreground: @text;
 
-    selected-bg: @blue;
+    selected-bg: @lavender;
     selected-fg: @base;
     urgent-bg: @red;
     urgent-fg: @base;
@@ -25,7 +29,7 @@ configuration {
 window {
     background-color: @base;
     border-color: @lavender;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px;
     padding: 10px;
     width: 35%;
@@ -39,7 +43,7 @@ mainbox {
 
 inputbar {
     background-color: @mantle;
-    border-radius: 8px;
+    border-radius: 0;
     border: 0;
     children: ["prompt", "textbox-prompt-colon", "entry"];
     margin: 0 0 5px 0;
@@ -49,7 +53,7 @@ inputbar {
 
 prompt {
     font: @font-prompt;
-    text-color: @blue;
+    text-color: @lavender;
 }
 
 textbox-prompt-colon {
@@ -57,7 +61,7 @@ textbox-prompt-colon {
     font: @font-prompt;
     margin: 0 0.3em 0 0;
     str: ":";
-    text-color: @blue;
+    text-color: @lavender;
 }
 
 entry {
@@ -80,7 +84,7 @@ listview {
 
 element {
     background-color: transparent;
-    border-radius: 5px;
+    border-radius: 0;
     border: 0;
     padding: 2px 5px;
     spacing: 10px;
