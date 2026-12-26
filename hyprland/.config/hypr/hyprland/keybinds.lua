@@ -51,6 +51,14 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " -m region"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(screenshot .. " -m output -m active"))
 
+-- Notifications: dismiss the latest, dismiss all, or bring back the last one
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
+hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("makoctl restore"))
+
+-- Toggle do not disturb, and update its icon in Waybar
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb && pkill -RTMIN+8 -x waybar"))
+
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(
 	"XF86AudioRaiseVolume",
