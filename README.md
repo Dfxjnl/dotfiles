@@ -23,6 +23,13 @@ Each top-level directory is a Stow package that mirrors paths relative to `$HOME
 | `starship` | [Starship](https://starship.rs/) prompt                    |
 | `waybar`   | [Waybar](https://github.com/Alexays/Waybar) status bar     |
 
+The exception is `greetd`, the login screen config. It belongs in `/etc`, so Stow skips it.
+Copy it into place instead:
+
+```sh
+sudo install -m 644 greetd/etc/greetd/hyprland.lua /etc/greetd/hyprland.lua
+```
+
 ## Requirements
 
 Install Git, GNU Stow, and the programs for the packages you want. Some configs also need:
