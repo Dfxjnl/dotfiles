@@ -19,6 +19,13 @@ hl.monitor({
 	mirror = "DP-1",
 })
 
+-- Start the cursor on the primary monitor instead of the first one detected
+hl.config({
+	cursor = {
+		default_monitor = "desc:AOC AG323FWG3R3 0x00000100",
+	},
+})
+
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
 	general = {
