@@ -38,8 +38,15 @@ export GTK2_RC_FILES="${XDG_CONFIG_HOME}/gtk-2.0/gtkrc"
 export NPM_CONFIG_CACHE="${XDG_CACHE_HOME}/npm"
 export NPM_CONFIG_INIT_MODULE="${XDG_CONFIG_HOME}/npm/config/npm-init.js"
 export PASSWORD_STORE_DIR="${XDG_DATA_HOME}/pass"
+export PERF_CONFIG="${XDG_CONFIG_HOME}/perf/config"
 export PYTHON_HISTORY="${XDG_STATE_HOME}/python_history"
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"
+
+# perf needs an absolute cache path, so generate its config instead of tracking it.
+if [ ! -e "$PERF_CONFIG" ] && command -v perf >/dev/null 2>&1; then
+    mkdir -p "${PERF_CONFIG%/*}"
+    printf '[buildid]\n\tdir = %s\n' "${XDG_CACHE_HOME}/perf" >"$PERF_CONFIG"
+fi
 
 export VCPKG_ROOT="${HOME}/repos/vcpkg"
 path_prepend "$VCPKG_ROOT"
