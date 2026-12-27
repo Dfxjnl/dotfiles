@@ -1,9 +1,0 @@
-[submodule "hyprland/catppuccin"]
-	path = hyprland/catppuccin
-	url = https://github.com/catppuccin/hyprland
-[submodule "waybar/catppuccin"]
-	path = waybar/catppuccin
-	url = https://github.com/catppuccin/waybar
-[submodule "btop/catppuccin"]
-	path = btop/catppuccin
-	url = https://github.com/catppuccin/btop

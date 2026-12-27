@@ -45,10 +45,10 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 
 ## Installation
 
-Clone the repository with its submodules, which contain the Catppuccin themes:
+Clone the repository:
 
 ```sh
-git clone --recurse-submodules https://github.com/Dfxjnl/dotfiles ~/.dotfiles
+git clone https://github.com/Dfxjnl/dotfiles ~/.dotfiles
 cd ~/.dotfiles
 ```
 
@@ -92,9 +92,8 @@ git maintenance register --config-file ~/.config/git/config.local
 ## Maintenance
 
 ```sh
-# Update the repository and its submodules
-git pull --recurse-submodules
-git submodule update --init
+# Update the repository
+git pull
 
 # Remove a package's links
 stow -t ~ -D <package>
