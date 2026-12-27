@@ -27,6 +27,11 @@ repos:
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
+      # Not detected as a shell script, since it has no extension or shebang.
+      - id: shellcheck
+        name: shellcheck (bashrc)
+        files: ^bash/\.config/bash/bashrc$
+        types: [text]
 
   - repo: local
     hooks:
