@@ -4,8 +4,8 @@ hl.env("HYPRCURSOR_THEME", "catppuccin-mocha-lavender-cursors")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "catppuccin-mocha-lavender-cursors")
 
--- The display manager starts Hyprland without reading ~/.bashrc, so programs launched
--- from keybinds or rofi need these set here. Keep in sync with bash/.bashrc.
+-- The display manager starts Hyprland without reading the bashrc, so programs launched
+-- from keybinds or rofi need these set here. Keep in sync with bash/.config/bash/bashrc.
 local home = os.getenv("HOME")
 local cache = home .. "/.cache"
 local config = home .. "/.config"

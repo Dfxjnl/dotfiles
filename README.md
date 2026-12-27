@@ -30,6 +30,15 @@ Copy it into place instead:
 sudo install -m 644 greetd/etc/greetd/hyprland.lua /etc/greetd/hyprland.lua
 ```
 
+The `bash` package keeps its bashrc in `~/.config/bash`, where Bash doesn't look by default. On Gentoo,
+copy the file that loads it into `/etc`:
+
+```sh
+sudo install -m 644 bash/etc/bash/bashrc.d/zz-user.bash /etc/bash/bashrc.d/zz-user.bash
+```
+
+On distros without `/etc/bash/bashrc.d`, source `~/.config/bash/bashrc` from `~/.bashrc` instead.
+
 ## Requirements
 
 Install Git, GNU Stow, and the programs for the packages you want. Some configs also need:
@@ -63,7 +72,7 @@ stow -t ~ -v bash git neovim
 ```
 
 To install everything, use `*/` in place of the package names. Stow won't overwrite existing files, so
-move any conflicting ones (often `~/.bashrc`) out of the way first.
+move any conflicting ones out of the way first.
 
 If you installed `gtk`, also set the theme in GSettings, which GTK apps read first on Wayland:
 
