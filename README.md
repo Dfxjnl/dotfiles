@@ -37,7 +37,8 @@ Install Git, GNU Stow, and the programs for the packages you want. Some configs 
 - **Fonts:** JetBrains Mono, and Symbols Nerd Font for Waybar and the Starship prompt
 - **Cursors:** Catppuccin cursors (`hyprland`)
 - **`bat`:** a version that includes the Catppuccin themes (0.26.1 does)
-- **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub
+- **`git`:** GitHub CLI at `/usr/bin/gh`, used as the credential helper for GitHub, and
+  [delta](https://github.com/dandavison/delta), used as the pager
 - **`gtk`:** Noto Sans, and the Catppuccin GTK theme (Mocha, lavender) in `/usr/share/themes`
 - **`hyprland`:** kitty, rofi, mako, Waybar, WirePlumber (`wpctl`), playerctl, hyprshot, cliphist, and
   wl-clipboard

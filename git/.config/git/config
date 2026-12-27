@@ -1,5 +1,12 @@
+[core]
+	pager = delta
+
 [credential "https://github.com"]
 	helper = !/usr/bin/gh auth git-credential
+
+[delta]
+	features = catppuccin-mocha
+	navigate = true
 
 [diff]
 	algorithm = histogram
@@ -9,6 +16,9 @@
 
 [init]
 	defaultBranch = main
+
+[interactive]
+	diffFilter = delta --color-only
 
 [merge]
 	conflictStyle = zdiff3
@@ -23,7 +33,7 @@
 	email = dfxjnl@gmail.com
 	name = Dfx Jnl
 
-# Delta theme, used by lazygit.
+# Delta theme, used by Git and lazygit.
 [include]
 	path = catppuccin-delta.gitconfig
 
