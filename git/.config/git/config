@@ -23,6 +23,10 @@
 	email = dfxjnl@gmail.com
 	name = Dfx Jnl
 
+# Delta theme, used by lazygit.
+[include]
+	path = catppuccin-delta.gitconfig
+
 # Machine-specific settings, not tracked.
 [include]
 	path = config.local
