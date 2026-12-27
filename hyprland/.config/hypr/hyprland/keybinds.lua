@@ -51,6 +51,15 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " -m region"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(screenshot .. " -m output -m active"))
 
+-- Clipboard history: pick an entry to copy it again (cancelling keeps the clipboard).
+hl.bind(
+	mainMod .. " + SHIFT + V",
+	hl.dsp.exec_cmd(
+		"entry=$(cliphist list | rofi -dmenu -display-columns 2 -p clipboard)"
+			.. ' && printf %s "$entry" | cliphist decode | wl-copy'
+	)
+)
+
 -- Notifications: dismiss the latest, dismiss all, or bring back the last one
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("makoctl dismiss"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl dismiss --all"))
