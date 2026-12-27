@@ -95,6 +95,12 @@ git maintenance register --config-file ~/.config/git/config.local
 # Update the repository
 git pull
 
+# Check whether the copied Catppuccin themes have changed upstream (-d shows the changes)
+./check-theme-updates.sh
+
+# Update the ones that have
+./check-theme-updates.sh -u
+
 # Remove a package's links
 stow -t ~ -D <package>
 ```

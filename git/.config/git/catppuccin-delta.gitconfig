@@ -1,4 +1,4 @@
-# Catppuccin Mocha for delta, from https://github.com/catppuccin/delta (MIT)
+# Catppuccin Mocha for delta, from https://github.com/catppuccin/delta/blob/74b47a3/catppuccin.gitconfig (MIT)
 [delta "catppuccin-mocha"]
 	blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
 	commit-decoration-style = "#6c7086" bold box ul
