@@ -58,10 +58,22 @@ return {
     opts = {},
   },
   {
+    -- tools that no LazyVim extra installs
+    "mason-org/mason.nvim",
+    opts = {
+      ensure_installed = {
+        "clang-format",
+        "gersemi",
+        "prettier",
+      },
+    },
+  },
+  {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
         c = { "clang-format" },
+        cmake = { "gersemi" },
         cpp = { "clang-format" },
       },
       formatters = {
