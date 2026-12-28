@@ -53,6 +53,39 @@ return {
     },
   },
   {
+    -- use each file's existing indentation, so formatting on save doesn't reindent it
+    "NMAC427/guess-indent.nvim",
+    opts = {},
+  },
+  {
+    "stevearc/conform.nvim",
+    opts = {
+      formatters_by_ft = {
+        c = { "clang-format" },
+        cpp = { "clang-format" },
+      },
+      formatters = {
+        ["clang-format"] = {
+          -- without a .clang-format, use the buffer's indentation instead of LLVM's 2 spaces
+          prepend_args = function(_, ctx)
+            local styles = { ".clang-format", "_clang-format" }
+            if vim.fs.find(styles, { path = ctx.dirname, upward = true })[1] then
+              return {}
+            end
+            return {
+              ("--style={BasedOnStyle: LLVM, IndentWidth: %d, TabWidth: %d, AccessModifierOffset: %d, UseTab: %s}"):format(
+                ctx.shiftwidth,
+                ctx.shiftwidth,
+                -ctx.shiftwidth,
+                vim.bo[ctx.buf].expandtab and "Never" or "ForIndentation"
+              ),
+            }
+          end,
+        },
+      },
+    },
+  },
+  {
     "max397574/better-escape.nvim",
     config = true,
   },
