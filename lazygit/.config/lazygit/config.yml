@@ -3,7 +3,7 @@ update:
 git:
   # Cycle through renderers with `|`
   diffRenderers:
-    - command: delta --features=catppuccin-mocha --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    - command: delta --features=catppuccin-mocha --paging=never --navigate=false --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
     - type: extDiff
       command: difft --color=always --background=dark --context={{diffContext}}
 gui:
