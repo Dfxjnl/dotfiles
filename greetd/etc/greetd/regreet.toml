@@ -1,0 +1,14 @@
+# Settings for the login form (regreet), started by hyprland.lua.
+# The GTK section mirrors ~/.config/gtk-4.0/settings.ini, which the login screen can't read.
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "catppuccin-mocha-lavender-cursors"
+font_name = "Noto Sans 12"
+icon_theme_name = "Adwaita"
+theme_name = "catppuccin-mocha-lavender-standard+default"
+
+# The default reboot and poweroff commands need root. elogind lets the login screen's user do both.
+[commands]
+reboot = ["loginctl", "reboot"]
+poweroff = ["loginctl", "poweroff"]

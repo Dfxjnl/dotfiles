@@ -28,6 +28,7 @@ Copy it into place instead:
 
 ```sh
 sudo install -m 644 greetd/etc/greetd/hyprland.lua /etc/greetd/hyprland.lua
+sudo install -m 644 greetd/etc/greetd/regreet.toml /etc/greetd/regreet.toml
 ```
 
 The `bash` package keeps its bashrc in `~/.config/bash`, where Bash doesn't look by default. On Gentoo,
