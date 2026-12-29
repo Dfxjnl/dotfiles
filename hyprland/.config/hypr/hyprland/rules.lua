@@ -15,6 +15,14 @@ hl.window_rule({
 	workspace = "2",
 })
 
+-- Don't dim Firefox while it plays media. Global so execs.lua can toggle it through hyprctl.
+firefoxPlayingRule = hl.window_rule({
+	name = "firefox-playing-no-dim",
+	match = { class = "^(firefox|firefox-bin|org\\.mozilla\\.firefox)$" },
+	no_dim = true,
+	enabled = false,
+})
+
 hl.window_rule({
 	name = "spotify-workspace",
 	match = { class = "^[Ss]potify$" },
