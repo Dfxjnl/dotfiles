@@ -56,6 +56,16 @@ return {
     -- use each file's existing indentation, so formatting on save doesn't reindent it
     "NMAC427/guess-indent.nvim",
     opts = {},
+    config = function(_, opts)
+      local guess_indent = require("guess-indent")
+      local guess = guess_indent.guess_from_buffer
+      -- aligned tables (e.g. clang-format's braced initializers) get detected as 1-space indents
+      guess_indent.guess_from_buffer = function(bufnr)
+        local indentation = guess(bufnr)
+        return indentation ~= 1 and indentation or nil
+      end
+      guess_indent.setup(opts)
+    end,
   },
   {
     -- tools that no LazyVim extra installs
